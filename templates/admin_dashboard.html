@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Admin Card -->
+    <div class="card">
+        <h1>Admin Dashboard</h1>
+        <p style="text-align:center;">Manage All Complaints</p>
+    </div>
+
+    <!-- Complaints Table -->
+    <div class="card">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint[0] }}</td>
+                <td>{{ complaint[1] }}</td>
+                <td>{{ complaint[2] }}</td>
+                <td>{{ complaint[3] }}</td>
+                <td>{{ complaint[4] }}</td>
+                <td>
+                    {% if complaint[4] == 'Pending' %}
+                        <a href="/resolve/{{ complaint[0] }}" class="btn">Mark Resolved</a>
+                    {% else %}
+                        Resolved
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

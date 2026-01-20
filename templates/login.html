@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Login</h1>
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email" required><br><br>
+            <input type="password" name="password" placeholder="Password" required><br><br>
+            <button class="btn">Login</button>
+        </form>
+        <p style="margin-top:10px; text-align:center;">Not registered? <a href="/register" style="color:#00b4d8;">Register</a></p>
+    </div>
+</div>
+
+</body>
+</html>

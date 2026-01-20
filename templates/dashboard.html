@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Welcome Card -->
+    <div class="card">
+        <h1>Welcome, {{ name }}</h1>
+        <p style="text-align:center;">Your Complaint Management Dashboard</p>
+        <div style="text-align:center; margin-top:20px;">
+            <a href="/submit_complaint/{{ name }}" class="btn">Submit New Complaint</a>
+        </div>
+    </div>
+
+    <!-- Complaints Card -->
+    <div class="card">
+        <h2>Your Complaints</h2>
+
+        {% if complaints %}
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint[0] }}</td>
+                <td>{{ complaint[1] }}</td>
+                <td>{{ complaint[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p style="text-align:center;">No complaints submitted yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
